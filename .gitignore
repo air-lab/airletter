@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+*.egg
+
+# uv / venv
+.venv/
+.uv-cache/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+
+# AppImage build artefacts
+AppDir/
+*.AppImage
+appimagetool*.AppImage
+packaging/appimage/build/
+packaging/appimage/AppDir/
+
+# Flatpak build artefacts
+packaging/flatpak/build/
+packaging/flatpak/.flatpak-builder/
+packaging/flatpak/repo/

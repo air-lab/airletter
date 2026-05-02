@@ -1,0 +1,18 @@
+#!/bin/bash
+# AppRun entry point for the Airletter AppImage.
+set -e
+
+HERE="$(dirname "$(readlink -f "${0}")")"
+
+export PATH="${HERE}/usr/bin:${PATH}"
+export LD_LIBRARY_PATH="${HERE}/usr/lib:${HERE}/usr/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH}"
+export XDG_DATA_DIRS="${HERE}/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+export GI_TYPELIB_PATH="${HERE}/usr/lib/girepository-1.0:${HERE}/usr/lib/x86_64-linux-gnu/girepository-1.0"
+export GSETTINGS_SCHEMA_DIR="${HERE}/usr/share/glib-2.0/schemas"
+export GDK_PIXBUF_MODULE_FILE="${HERE}/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders.cache"
+
+PYTHONHOME="${HERE}/usr"
+export PYTHONHOME
+export PYTHONPATH="${HERE}/usr/lib/python3/dist-packages:${HERE}/app:${PYTHONPATH}"
+
+exec "${HERE}/usr/bin/python3" -m airletter "$@"

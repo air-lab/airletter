@@ -1,0 +1,41 @@
+app-id: io.github.airletter.Airletter
+runtime: org.gnome.Platform
+runtime-version: '47'
+sdk: org.gnome.Sdk
+command: airletter
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=dri
+  # Mail client storage location (sqlite db lives here).
+  - --filesystem=xdg-data/airletter:create
+
+# Personal-use shortcut: allow network during build so pip can fetch wheels.
+# For Flathub submission, replace this with a `flatpak-pip-generator` block
+# that vendors deps as pinned `sources:` (no network at build time).
+build-options:
+  build-args:
+    - --share=network
+
+modules:
+  - name: python-deps
+    buildsystem: simple
+    build-commands:
+      - pip3 install --prefix=${FLATPAK_DEST} --no-build-isolation
+          tortoise-orm aiosqlite aioimaplib aiosmtplib authlib
+    sources: []
+
+  - name: airletter
+    buildsystem: simple
+    build-commands:
+      - pip3 install --prefix=${FLATPAK_DEST} --no-deps --no-build-isolation .
+      - install -Dm644 data/io.github.airletter.Airletter.desktop
+          ${FLATPAK_DEST}/share/applications/io.github.airletter.Airletter.desktop
+      - install -Dm644 data/io.github.airletter.Airletter.metainfo.xml
+          ${FLATPAK_DEST}/share/metainfo/io.github.airletter.Airletter.metainfo.xml
+    sources:
+      - type: dir
+        path: ../..
